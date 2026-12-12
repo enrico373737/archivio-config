@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Console Archivio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui;background:#0f1115;color:#eee;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}</style>
+</head><body><div><h3 id="m">Cerco il server…</h3><p id="s" style="color:#888;font-size:14px"></p></div>
+<script>
+(async()=>{
+ for(let i=0;i<4;i++){
+  try{
+   const r=await fetch('url.txt?t='+Date.now(),{cache:'no-store'});
+   const u=(await r.text()).trim();
+   if(u.startsWith('https://')){ document.getElementById('m').textContent='Collegamento…'; location.replace(u+'/?k=bree2026'); return; }
+  }catch(e){}
+  await new Promise(r=>setTimeout(r,1500));
+ }
+ document.getElementById('m').textContent='Server non raggiungibile';
+ document.getElementById('s').textContent='Il computer è spento o l indirizzo non è aggiornato.';
+})();
+</script></body></html>
